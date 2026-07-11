@@ -23,7 +23,7 @@ function App() {
       {weatherData && (
         <div>
           <h2>天気情報</h2>
-          <p>現在の天気: {weatherData.hourly.time[0]}</p>
+          <p>日にち: {weatherData.hourly.time[0]}</p>
           <p>現在の天気: {weatherData.hourly.weather_code[0]}</p>
           <p>現在の気温: {weatherData.hourly.temperature_2m[0]}°C</p>
           <p>weatherData: {JSON.stringify(weatherData)}</p>
