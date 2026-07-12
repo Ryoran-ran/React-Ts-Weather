@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { fetchWeather as fetchWeatherData } from './api/weather';
 import type { WeatherData } from './type/type';
+import { weatherMap } from './constants/wheathercode';
+import './style/style.css';
 
 import './App.css'
 
@@ -21,12 +23,17 @@ function App() {
       }}>天気を取得</button>
 
       {weatherData && (
-        <div>
-          <h2>天気情報</h2>
-          <p>日にち: {weatherData.hourly.time[0]}</p>
-          <p>現在の天気: {weatherData.hourly.weather_code[0]}</p>
-          <p>現在の気温: {weatherData.hourly.temperature_2m[0]}°C</p>
-          <p>weatherData: {JSON.stringify(weatherData)}</p>
+        <div className="weatherTable">
+          {
+            weatherData.hourly.weather_code.map((code, index) => (
+              <div key={index}>
+                <p className="weatherInfomation">{weatherData.hourly.time[index]}</p>
+                {/* <p>{code}</p> */}
+                <p className="weatherInfomation">{weatherMap[code] ?? '不明'}</p>
+                <p className="weatherInfomation">{weatherData.hourly.temperature_2m[index]}°C</p>
+              </div>
+            ))
+          }
         </div>
       )}
 
