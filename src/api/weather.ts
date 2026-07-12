@@ -1,8 +1,21 @@
-const URL = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,weather_code&timezone=Asia%2FTokyo";
+const URL_hour = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,weather_code&timezone=Asia%2FTokyo";
+const URL_day = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FTokyo";
 
 // api/weather.ts
-export async function fetchWeather() {
-  const response = await fetch(URL);
+//1時間ごとの天気を取得する関数
+export async function fetchWeather_hour() {
+  const response = await fetch(URL_hour);
+
+  if (!response.ok) {
+    throw new Error("取得に失敗しました");
+  }
+
+  return response.json();
+}
+
+//一日ごとの天気を取得する関数
+export async function fetchWeather_day() {
+  const response = await fetch(URL_day);
 
   if (!response.ok) {
     throw new Error("取得に失敗しました");
