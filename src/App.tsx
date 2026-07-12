@@ -4,8 +4,9 @@ import { fetchWeather_hour as fetchWeatherData_hour
 } from './api/weather';
 import type { HourlyWeatherData ,DailyWeatherData } from './type/type';
 import { weatherMap } from './constants/wheathercode';
-import './style/style.css';
+import { formatDateTime_hour ,formatDateTime_day } from './utils/date';
 
+import './style/style.css';
 import './App.css'
 
 function App() {
@@ -45,7 +46,7 @@ function App() {
           {
             weatherData_hour.hourly.weather_code.map((code, index) => (
               <div key={index}>
-                <p className="weatherInfomation">{weatherData_hour.hourly.time[index]}</p>
+                <p className="weatherInfomation">{formatDateTime_hour(weatherData_hour.hourly.time[index])}</p>
                 {/* <p>{code}</p> */}
                 <p className="weatherInfomation">{weatherMap[code] ?? '不明'}</p>
                 <p className="weatherInfomation">{weatherData_hour.hourly.temperature_2m[index]}°C</p>
@@ -61,7 +62,7 @@ function App() {
           {
             weatherData_day.daily.weather_code.map((code, index) => (
               <div key={index}>
-                <p className="weatherInfomation">{weatherData_day.daily.time[index]}</p>
+                <p className="weatherInfomation">{formatDateTime_day(weatherData_day.daily.time[index])}</p>
                 {/* <p>{code}</p> */}
                 <p className="weatherInfomation">{weatherMap[code] ?? '不明'}</p>
                 <p className="weatherInfomation">⬆️{weatherData_day.daily.temperature_2m_max[index]}°C / ⬇️{weatherData_day.daily.temperature_2m_min[index]}°C</p>
