@@ -6,13 +6,13 @@
 
 .weatherTable > div {
   display: grid;
-  grid-template-columns: 2fr 1.2fr 1.6fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   align-items: center;
   gap: 24px;
   width: 100%;
   padding: 12px 32px;
   box-sizing: border-box;
-  text-align: left;
+  text-align: center;
   border-bottom: 1px solid #ddd;
 }
 
