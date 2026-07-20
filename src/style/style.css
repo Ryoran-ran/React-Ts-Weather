@@ -1,0 +1,25 @@
+.weatherTable {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.weatherTable > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 12px 32px;
+  box-sizing: border-box;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.weatherTable > div > p {
+  white-space: nowrap;
+}
+
+.weatherInfomation{
+    color: #000000;
+}
