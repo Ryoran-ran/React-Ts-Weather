@@ -14,6 +14,7 @@ function App() {
   const [weatherData_hour, setWeatherData_hour] = useState<HourlyWeatherData | null>(null);
   const [weatherData_day, setWeatherData_day] = useState<DailyWeatherData | null>(null);
   const [displayMode, setDisplayMode] = useState<'hour' | 'day'>('hour');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   return (
     <>
@@ -22,24 +23,46 @@ function App() {
       <div>
         <button onClick={async () => {
           try {
+            setErrorMessage("");
             const data = await fetchWeatherData_hour();
             setWeatherData_hour(data);
             setDisplayMode('hour');
           } catch (error) {
-            console.error(error);
+            setWeatherData_hour(null);
+            setWeatherData_day(null);
+            const message =
+              error instanceof Error
+                ? error.message
+                : '予期しないエラーが発生しました';
+
+            setErrorMessage(message);
           }
         }}>1時間ごと天気を取得</button>
 
         <button onClick={async () => {
           try {
+            setErrorMessage("");
             const data = await fetchWeatherData_day();
             setWeatherData_day(data);
             setDisplayMode('day');
           } catch (error) {
-            console.error(error);
+            setWeatherData_hour(null);
+            setWeatherData_day(null);
+            const message =
+              error instanceof Error
+                ? error.message
+                : '予期しないエラーが発生しました';
+
+            setErrorMessage(message);
           }
         }}>1日ごと天気を取得</button>
       </div>
+
+      {errorMessage && (
+        <div className="error">
+          {errorMessage}
+        </div>
+      )}
 
       {/* 1時間ごとの天気 */}
       {weatherData_hour && displayMode === 'hour' && (
