@@ -51,9 +51,9 @@ function App() {
       <h1>天気アプリ（鹿児島市）</h1>
 
       <div>
-        <button  onClick={() => handleFetchWeather('hour')}>1時間ごと天気を取得</button>
+        <button disabled={isLoading} onClick={() => handleFetchWeather('hour')}>1時間ごと天気を取得</button>
 
-        <button onClick={() => handleFetchWeather('day')}>1日ごと天気を取得</button>
+        <button disabled={isLoading} onClick={() => handleFetchWeather('day')}>1日ごと天気を取得</button>
       </div>
 
       {isLoading && <p>読み込み中...</p>}
