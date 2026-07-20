@@ -1,32 +1,77 @@
-# React + TypeScript + Vite
+# 天気アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+鹿児島市の天気予報を確認できるReactアプリです。  
+1時間ごと、または1日ごとの天気情報を表示できます。
 
-Currently, two official plugins are available:
+## 機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 鹿児島市の天気情報を取得
+- 1時間ごとの天気・気温を表示
+- 1日ごとの天気・最高気温・最低気温を表示
+- API取得中のローディング表示
+- API取得失敗時のエラー表示
+- データ取得中のボタン連打防止
 
-## React Compiler
+## 使用技術
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- CSS
+- Open-Meteo API
 
-## Expanding the Oxlint configuration
+## セットアップ
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+リポジトリをクローンします。
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+git clone https://github.com/Ryoran-ran/React-Ts-Weather.git
+cd React-Ts-Weather
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+パッケージをインストールします。
+
+```bash
+npm install
+```
+
+開発サーバーを起動します。
+
+```bash
+npm run dev
+```
+
+表示されたURLをブラウザで開いてください。
+
+## コマンド
+
+```bash
+npm run dev
+```
+
+開発サーバーを起動します。
+
+```bash
+npm run build
+```
+
+本番用ファイルをビルドします。
+
+```bash
+npm run lint
+```
+
+コードをチェックします。
+
+## API
+
+天気情報の取得には、Open-Meteo APIを使用しています。
+
+このアプリではAPIキーは必要ありません。
+
+## 今後追加したい機能
+
+- 地域を選択できる機能
+- 現在地の天気表示
+- スマートフォン向けレイアウトの改善
+- 天気アイコンやデザインの改善
